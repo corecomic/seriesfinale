@@ -4,17 +4,18 @@ import "pages"
 import "cover"
 
 import io.thp.pyotherside 1.3
-import org.nemomobile.notifications 1.0
+import Nemo.Notifications 1.0
 
-ApplicationWindow
-{
-    initialPage: Component { id: seriesPage; SeriesPage {} }
-    cover: Component { id: coverPage; CoverPage {} }
+ApplicationWindow {
+    id: app
+
+    initialPage: Component { SeriesPage {} }
+    cover: Component { CoverPage {} }
 
     allowedOrientations: Orientation.All
     _defaultPageOrientations: Orientation.All
 
-    property string coverImage: 'seriesfinale_cover.png'
+    property string coverImage: Qt.resolvedUrl("images/seriesfinale_cover.png")
 
     property var prioListModel: [
         { name: qsTr("None"), color: "#93a1a1" },
@@ -44,6 +45,8 @@ ApplicationWindow
 
         property bool ready: false
         property string version
+
+        signal settingsChanged()
 
         signal searchingChanged(bool searching)
         signal updatingChanged(bool updating)

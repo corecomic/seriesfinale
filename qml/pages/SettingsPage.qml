@@ -15,6 +15,7 @@ Dialog {
         python.call('seriesfinale.seriesfinale.settingsWrapper.setUpdateEndedShows', [updateEndedShowsSwitch.checked])
         python.call('seriesfinale.seriesfinale.settingsWrapper.setHighlightSpecial', [highlightSpecialSwitch.checked])
         python.call('seriesfinale.seriesfinale.saveSettings', [])
+        python.settingsChanged()
     }
 
     Component.onCompleted: {
@@ -42,7 +43,6 @@ Dialog {
         python.call('seriesfinale.seriesfinale.settingsWrapper.getHighlightSpecial', [], function(result) {
             highlightSpecialSwitch.checked = result;
         })
-        seriesPage.hasChanged = true
     }
 
     SilicaFlickable {

@@ -29,7 +29,7 @@ OTHER_FILES += qml/harbour-seriesfinale.qml \
     translations/*.ts \
     harbour-seriesfinale.desktop
 
-SAILFISHAPP_ICONS = 86x86 108x108 128x128 256x256
+SAILFISHAPP_ICONS = 86x86 108x108 128x128 172x172
 
 INSTALLS += src
 
@@ -37,15 +37,12 @@ INSTALLS += src
 # following CONFIG line
 CONFIG += sailfishapp_i18n
 
-# German translation is enabled as an example. If you aren't
-# planning to localize your app, remember to comment out the
-# following TRANSLATIONS line. And also do not forget to
-# modify the localized app name in the the .desktop file.
-TRANSLATIONS += translations/harbour-seriesfinale-de.ts \
-    translations/harbour-seriesfinale-es.ts \
-    translations/harbour-seriesfinale-sv.ts
+TRANSLATIONS += translations/harbour-seriesfinale-*.ts
 
 DISTFILES += \
+    qml/pages/PrioritySelectionDialog.qml \
+    qml/pages/ShowInfoDialog.qml \
+    qml/pages/components/OpalAboutAttribution.qml \
     qml/pages/AboutPage.qml \
     qml/pages/AddShow.qml \
     qml/pages/EpisodeListRowDelegate.qml \
@@ -56,6 +53,7 @@ DISTFILES += \
     qml/pages/SeriesPage.qml \
     qml/pages/SettingsPage.qml \
     qml/pages/ShowPage.qml \
+    qml/pages/*.qml \
     qml/util.js \
     src/seriesfinale.py \
     src/SeriesFinale/placeholderimage.png \
